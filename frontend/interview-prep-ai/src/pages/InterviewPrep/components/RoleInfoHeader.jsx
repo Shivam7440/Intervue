@@ -7,7 +7,6 @@ const RoleInfoHeader = ({
     topicsToFocus,
     experience,
     questions,
-    description,
     lastUpdated,
 }) => {
     const navigate = useNavigate();

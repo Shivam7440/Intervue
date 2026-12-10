@@ -174,7 +174,7 @@ const LandingPage = () => {
             <div className='flex flex-col items-center gap-6'>
               {/* First 3 */}
               <div className='grid grid-cols-1 md:grid-cols-3 gap-5 w-full'>
-                {APP_FEATURES.slice(0, 3).map((feature, i) => (
+                {APP_FEATURES.slice(0, 3).map((feature) => (
                   <div
                     key={feature.id}
                     className='bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group hover:-translate-y-2 cursor-default'

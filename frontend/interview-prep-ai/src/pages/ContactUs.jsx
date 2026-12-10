@@ -60,7 +60,7 @@ const ContactUs = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const { name, email, subject, message } = form;
+    const { name, email, message } = form;
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setErrorMsg('Please fill in all required fields.');
@@ -159,6 +159,7 @@ const ContactUs = () => {
 
             {/* Links */}
             <div className='flex flex-col gap-3'>
+              {/* eslint-disable-next-line no-unused-vars */}
               {CONTACT_LINKS.map(({ icon: Icon, label, value, href }) => (
                 <a
                   key={label}
