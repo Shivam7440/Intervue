@@ -24,20 +24,20 @@ const CONTACT_LINKS = [
   {
     icon: LuMail,
     label: 'Email',
-    value: '2004sohamghosh@gmail.com',
-    href: 'mailto:2004sohamghosh@gmail.com',
+    value: 'shivamkumar.tech30@gmail.com',
+    href: 'mailto:shivamkumar.tech30@gmail.com',
   },
   {
     icon: FaGithub,
     label: 'GitHub',
-    value: 'SohamGhoshCode',
-    href: 'https://github.com/SohamGhoshCode',
+    value: 'Shivam7440',
+    href: 'https://github.com/Shivam7440',
   },
   {
     icon: FaLinkedinIn,
     label: 'LinkedIn',
-    value: 'Connect with me',
-    href: 'https://www.linkedin.com/in/sohamghosh15/',
+    value: 'Shivam Kumar',
+    href: 'https://www.linkedin.com/in/shivam7440/',
   },
   {
     icon: LuGlobe,
