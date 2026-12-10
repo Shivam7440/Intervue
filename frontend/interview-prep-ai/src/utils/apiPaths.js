@@ -3,6 +3,8 @@ export const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 export const API_PATHS = {
     AUTH: {
         REGISTER: "/api/auth/register", // Signup
+        VERIFY_EMAIL: "/api/auth/verify-email", // Verify 6-digit email OTP
+        RESEND_OTP: "/api/auth/resend-otp", // Resend 6-digit email OTP
         LOGIN: "/api/auth/login", // Authenticate user & return JWT token
         GET_PROFILE: "/api/auth/profile" // Get logged-in user details
     },

@@ -5,12 +5,14 @@ import { validateEmail } from '../../utils/helper';
 import axiosInstance from '../../utils/axiosInstance';
 import { API_PATHS } from '../../utils/apiPaths';
 import { UserContext } from '../../context/userContext';
+import OtpVerification from '../../components/Auth/OtpVerification';
 
 const Login = ({setCurrentPage}) => {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const [pendingEmail, setPendingEmail] = useState("");
 
   const {updateUser} = useContext(UserContext);
   const navigate = useNavigate();
@@ -47,6 +49,12 @@ const Login = ({setCurrentPage}) => {
       }
 
     } catch (error){
+      if (error.response?.status === 403 && error.response?.data?.requiresVerification) {
+        const unverifiedEmail = error.response.data.email || email.trim().toLowerCase();
+        setPendingEmail(unverifiedEmail);
+        axiosInstance.post(API_PATHS.AUTH.RESEND_OTP, { email: unverifiedEmail }).catch(() => {});
+        return;
+      }
       if(error.response && error.response.data.message){
         setError(error.response.data.message);
       } 
@@ -55,6 +63,20 @@ const Login = ({setCurrentPage}) => {
       }
     }
   };
+
+  if (pendingEmail) {
+    return (
+      <OtpVerification
+        email={pendingEmail}
+        onVerified={(userData) => {
+          localStorage.setItem("token", userData.token);
+          updateUser(userData);
+          navigate("/dashboard");
+        }}
+        onBack={() => setPendingEmail("")}
+      />
+    );
+  }
 
   return (
     <div className='w-[90vw] md:w-[33vw] p-7 flex flex-col justify-center'>

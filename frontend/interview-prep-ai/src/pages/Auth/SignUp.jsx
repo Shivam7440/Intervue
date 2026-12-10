@@ -7,6 +7,7 @@ import { UserContext } from '../../context/userContext';
 import axiosInstance from '../../utils/axiosInstance';
 import { API_PATHS } from '../../utils/apiPaths';
 import uploadImage from '../../utils/uploadImage';
+import OtpVerification from '../../components/Auth/OtpVerification';
 
 
 const SignUp = ({setCurrentPage}) => {
@@ -17,6 +18,7 @@ const SignUp = ({setCurrentPage}) => {
   const [password, setPassword] = useState("");
 
   const [error, setError] = useState(null);
+  const [pendingEmail, setPendingEmail] = useState("");
 
   const { updateUser } = useContext(UserContext);
 
@@ -60,7 +62,12 @@ const SignUp = ({setCurrentPage}) => {
         profileImageUrl,
       });
 
-      const { token } = response.data;
+      const { token, requiresVerification, email: registeredEmail } = response.data;
+
+      if (requiresVerification) {
+        setPendingEmail(registeredEmail || email.trim().toLowerCase());
+        return;
+      }
 
       if(token) {
         localStorage.setItem("token", token);
@@ -78,6 +85,20 @@ const SignUp = ({setCurrentPage}) => {
     }
 
   };
+
+  if (pendingEmail) {
+    return (
+      <OtpVerification
+        email={pendingEmail}
+        onVerified={(userData) => {
+          localStorage.setItem("token", userData.token);
+          updateUser(userData);
+          navigate("/dashboard");
+        }}
+        onBack={() => setPendingEmail("")}
+      />
+    );
+  }
 
   return <div className='w-[90vw] md:w-[33vw] p-7 flex flex-col justify-center'>
     <h3 className='text-lg font-semibold text-black'>Create an Account</h3>
