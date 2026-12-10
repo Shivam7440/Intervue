@@ -18,18 +18,15 @@ exports.createSession = async (req, res) => {
             description,
         });
 
-        const questionDocs = await Promise.all(
-            questions.map(async (q) => {
-                const question = await Question.create({
-                    session: session._id,
-                    question: q.question,
-                    answer: q.answer,
-                });
-                return question._id;
-            })
+        const createdQuestions = await Question.insertMany(
+            questions.map((q) => ({
+                session: session._id,
+                question: q.question,
+                answer: q.answer,
+            }))
         );
 
-        session.questions = questionDocs;
+        session.questions = createdQuestions.map((q) => q._id);
         await session.save();
 
         res.status(201).json({ success: true, session });
@@ -44,9 +41,9 @@ exports.createSession = async (req, res) => {
 // @access  Private
 exports.getMySessions = async (req, res) => {
     try {
-        const sessions = await Session.find( { user: req.user.id })
+        const sessions = await Session.find({ user: req.user.id })
             .sort({ createdAt: -1 })
-            .populate("questions");
+            .lean();
         res.status(200).json(sessions);
         
     } catch (error) {

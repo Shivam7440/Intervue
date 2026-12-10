@@ -1,7 +1,8 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import HERO_IMG from "../assets/hero-img.png";
 import LOGO from "../assets/logo.svg";
 import { APP_FEATURES } from "../utils/data";
+import { BASE_URL } from "../utils/apiPaths";
 import { Navigate, useNavigate } from 'react-router-dom';
 import { LuSparkles, LuArrowRight, LuBrainCircuit, LuZap, LuMail } from "react-icons/lu";
 import Modal from '../components/Modal';
@@ -17,6 +18,13 @@ const LandingPage = () => {
 
   const [openAuthModal, setOpenAuthModal] = useState(false);
   const [currentPage, setCurrentPage] = useState("login");
+
+  // Silently wake up Render backend while user views the landing page
+  useEffect(() => {
+    if (!user) {
+      fetch(`${BASE_URL}/`, { method: "GET" }).catch(() => {});
+    }
+  }, [user]);
 
   if (loading && localStorage.getItem("token")) {
     return null;

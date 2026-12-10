@@ -1,27 +1,30 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 import LandingPage from "./pages/LandingPage";
-import Dashboard from "./pages/Home/Dashboard";
-import InterviewPrep from "./pages/InterviewPrep/InterviewPrep";
-import ContactUs from "./pages/ContactUs";
 import UserProvider from './context/userContext';
+
+const Dashboard = lazy(() => import("./pages/Home/Dashboard"));
+const InterviewPrep = lazy(() => import("./pages/InterviewPrep/InterviewPrep"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
 
 const App = () => {
   return (
     <UserProvider>
     <div>
       <Router>
-        <Routes>
-          {/* Default Route */}
-          <Route path="/" element={<LandingPage />} />
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+          <Routes>
+            {/* Default Route */}
+            <Route path="/" element={<LandingPage />} />
 
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/interview-prep/:sessionId" element={<InterviewPrep />} />
-          <Route path="/contact" element={<ContactUs />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/interview-prep/:sessionId" element={<InterviewPrep />} />
+            <Route path="/contact" element={<ContactUs />} />
 
-        </Routes>
+          </Routes>
+        </Suspense>
       </Router>
 
       <Toaster
