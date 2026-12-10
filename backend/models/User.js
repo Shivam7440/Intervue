@@ -6,7 +6,7 @@ const UserSchema = new mongoose.Schema(
         email: { type: String, required: true, unique: true },
         password: {type: String, required: true },
         profileImageUrl: { type: String, default: null },
-        isVerified: { type: Boolean, default: false },
+        isVerified: { type: Boolean },
         otpHash: { type: String, default: null },
         otpExpiresAt: { type: Date, default: null },
     },
