@@ -63,8 +63,8 @@ app.get("/", (req, res) => {
   res.json({ message: "INTERVUE API is running ✅", env: process.env.NODE_ENV });
 });
 
-// ── Start server (local only — Vercel handles this automatically) ─────────────
-if (process.env.NODE_ENV !== "production") {
+// ── Start server (all non-Vercel environments, including Render & local) ─────
+if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 8000;
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
