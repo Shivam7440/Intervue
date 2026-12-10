@@ -2,7 +2,7 @@ import { useContext, useState } from 'react'
 import HERO_IMG from "../assets/hero-img.png";
 import LOGO from "../assets/logo.svg";
 import { APP_FEATURES } from "../utils/data";
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { LuSparkles, LuArrowRight, LuBrainCircuit, LuZap, LuMail } from "react-icons/lu";
 import Modal from '../components/Modal';
 import Login from './Auth/Login';
@@ -12,11 +12,19 @@ import ProfileInfoCard from '../components/Cards/ProfileInfoCard';
 
 
 const LandingPage = () => {
-  const { user } = useContext(UserContext);
+  const { user, loading } = useContext(UserContext);
   const navigate = useNavigate();
 
   const [openAuthModal, setOpenAuthModal] = useState(false);
   const [currentPage, setCurrentPage] = useState("login");
+
+  if (loading && localStorage.getItem("token")) {
+    return null;
+  }
+
+  if (user) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const handleCTA = () => {
     if (!user) {
