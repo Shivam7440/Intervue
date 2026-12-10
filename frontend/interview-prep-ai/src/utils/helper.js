@@ -1,6 +1,17 @@
+const BLOCKED_DOMAINS = new Set([
+    "test.com",
+    "example.com",
+    "example.org",
+    "example.net",
+    "localhost",
+    "invalid",
+]);
+
 export const validateEmail = (email) => {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
+    if (!regex.test(email)) return false;
+    const domain = email.split("@")[1]?.trim().toLowerCase();
+    return Boolean(domain) && !BLOCKED_DOMAINS.has(domain);
 };
 
 export const getInitials = (title) => {

@@ -1,10 +1,32 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
+const dns = require("dns").promises;
 const jwt = require("jsonwebtoken");
 const { sendOtpEmail } = require("../utils/sendEmail");
 
 const OTP_EXPIRY_MS = 10 * 60 * 1000; // 10 minutes
+const BLOCKED_EMAIL_DOMAINS = new Set([
+    "test.com",
+    "example.com",
+    "example.org",
+    "example.net",
+    "localhost",
+    "invalid",
+]);
+
+const hasValidEmailDomain = async (email) => {
+    const domain = email.split("@")[1]?.toLowerCase();
+    if (!domain || BLOCKED_EMAIL_DOMAINS.has(domain)) {
+        return false;
+    }
+    try {
+        const mxRecords = await dns.resolveMx(domain);
+        return Array.isArray(mxRecords) && mxRecords.some((r) => r?.exchange?.trim());
+    } catch {
+        return false;
+    }
+};
 
 const hashOtp = (otp) =>
     crypto.createHash("sha256").update(String(otp).trim()).digest("hex");
@@ -35,6 +57,11 @@ const registerUser = async (req, res) => {
 
         if (!name || !email || !password) {
             return res.status(400).json({ message: "Name, email, and password are required" });
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email) || !(await hasValidEmailDomain(email))) {
+            return res.status(400).json({ message: "Please enter a valid email ID." });
         }
 
         // Hash Password
