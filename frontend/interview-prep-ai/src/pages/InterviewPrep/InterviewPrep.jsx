@@ -71,18 +71,35 @@ const InterviewPrep = () => {
     }
   };
 
-  // Pin Question
+  // Pin Question (optimistic UI update for instant feedback)
   const toggleQuestionPinStatus = async (questionId) => {
+    const previousSessionData = sessionData;
+
+    setSessionData((prev) => {
+      if (!prev?.questions) return prev;
+      const updatedQuestions = prev.questions
+        .map((q) =>
+          q._id === questionId ? { ...q, isPinned: !q.isPinned } : q
+        )
+        .sort((a, b) => {
+          if (Boolean(b.isPinned) !== Boolean(a.isPinned)) {
+            return Number(Boolean(b.isPinned)) - Number(Boolean(a.isPinned));
+          }
+          return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+        });
+      return { ...prev, questions: updatedQuestions };
+    });
+
     try {
       const response = await axiosInstance.post(
         API_PATHS.QUESTION.PIN(questionId)
       );
-      console.log(response);
-      if(response.data && response.data.question){
-        // toast.success('Question Pinned Successfully')
-        fetchSessionDetailsById();
+      if (!response.data?.question) {
+        setSessionData(previousSessionData);
       }
     } catch (error) {
+      setSessionData(previousSessionData);
+      toast.error("Failed to update pin status");
       console.error("Error:", error);
     }
   };
