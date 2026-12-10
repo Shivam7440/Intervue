@@ -20,15 +20,15 @@ const sendOtpEmail = async ({ to, name, otp }) => {
   });
 
   await transporter.sendMail({
-    from: `"ASAP! AI Interviewer" <${user}>`,
+    from: `"INTERVUE AI Interviewer" <${user}>`,
     to,
-    subject: "Verify your email — ASAP! AI Interviewer",
+    subject: "Verify your email — INTERVUE AI Interviewer",
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
         <h2 style="margin: 0 0 12px; color: #111827;">Verify your email address</h2>
         <p style="color: #4b5563; font-size: 14px; line-height: 1.5;">
           Hi ${name || "there"},<br/>
-          Use the 6-digit verification code below to activate your <strong>ASAP! AI Interviewer</strong> account:
+          Use the 6-digit verification code below to activate your <strong>INTERVUE AI Interviewer</strong> account:
         </p>
         <div style="margin: 24px 0; padding: 16px; background: #f3f4f6; border-radius: 8px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 6px; color: #111827;">
           ${otp}

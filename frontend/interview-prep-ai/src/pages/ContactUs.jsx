@@ -42,7 +42,7 @@ const CONTACT_LINKS = [
   {
     icon: LuGlobe,
     label: 'Project',
-    value: 'ASAP! AI Interviewer',
+    value: 'INTERVUE AI Interviewer',
     href: '#',
   },
 ];
@@ -100,10 +100,10 @@ const ContactUs = () => {
             className='flex items-center gap-2 group cursor-pointer'
           >
             <div className='p-1.5 rounded-lg bg-black group-hover:scale-105 transition-transform duration-200'>
-              <img src={LOGO} alt='ASAP!' className='w-5 h-5 invert' />
+              <img src={LOGO} alt='INTERVUE' className='w-5 h-5 invert' />
             </div>
             <span className='text-xl font-bold text-black tracking-tight'>
-              ASAP<span className='text-gray-300'>!</span>
+              INTERVUE
             </span>
           </button>
 
@@ -148,7 +148,7 @@ const ContactUs = () => {
                   <div className='w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center'>
                     <LuBrainCircuit className='text-white text-base' />
                   </div>
-                  <span className='text-sm font-bold tracking-tight'>ASAP! AI Interviewer</span>
+                  <span className='text-sm font-bold tracking-tight'>INTERVUE AI Interviewer</span>
                 </div>
                 <p className='text-white/50 text-[13px] leading-relaxed'>
                   Built for developers and job seekers who want to ace interviews
@@ -318,7 +318,7 @@ const ContactUs = () => {
 
       {/* ── Footer ── */}
       <div className='text-sm bg-white text-center p-6 border-t border-gray-100 mt-10'>
-        <span className='text-gray-400'>Made with ❤️ by ASAP! · Happy Coding</span>
+        <span className='text-gray-400'>Made with ❤️ by INTERVUE · Happy Coding</span>
       </div>
     </div>
   );
